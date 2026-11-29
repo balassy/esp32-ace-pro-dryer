@@ -2,6 +2,7 @@
 
 #include "Menu.h"
 #include "Page.h"
+#include "ProgramSelector.h"
 
 class SettingsPage : public Page {
  public:
@@ -18,9 +19,11 @@ class SettingsPage : public Page {
 
  private:
   enum class StartDryingState : uint8_t { IDLE, SENT, FAILED }; 
+  enum class SelectableControl : uint8_t { PROGRAM_SELECTOR, MENU };
 
   Menu _menu;
   AceProManager& _aceProManager;
+  SelectableControl _activeControl = SelectableControl::PROGRAM_SELECTOR;
 
   StartDryingState _startDryingState = StartDryingState::IDLE;
 
@@ -29,4 +32,7 @@ class SettingsPage : public Page {
 
   void _onBackButtonClicked();
   Menu::ClickCallback _onBackButtonClickedCallback = nullptr;
+
+  ProgramSelector _programSelector;
+  void _onProgramSelected(long value);
 };

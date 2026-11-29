@@ -149,7 +149,7 @@ void MainPage::_showDryerStatus(const AceProManager::DryerStatus& dryerStatus) {
     _display.printStatus("Status unavailable");
   } else if (dryerStatus.isDrying) {
     _display.printStatus("Drying");
-    _menu.setPrimaryButton("Stop drying", [this]() { _onStopButtonClicked(); });
+    _menu.setPrimaryButton("Stop", [this]() { _onStopButtonClicked(); });
     _ledManager.turnOnRed();
     _display.printDryerStatus(dryerStatus);
   } else {

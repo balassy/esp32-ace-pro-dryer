@@ -27,7 +27,9 @@ class DisplayManager {
   void printInfoMessage(const char* text);
   void printDryerInfo(const char* model, const char* firmware, const char* bootFirmware);
   void printDryerStatus(const AceProManager::DryerStatus& status);
-  void drawProfileMenu();
+
+  // Settings page:
+  void drawProfileMenu(const char* const* names, int count, long selectedIndex, int temperature, int durationInHours);
 
  private:
    void _drawSpinner();

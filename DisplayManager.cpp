@@ -339,42 +339,56 @@ void DisplayManager::printBootMessage(){
   _display.display();  
 }
 
-void DisplayManager::drawProfileMenu() {
+void DisplayManager::drawProfileMenu(const char* const* names, int count, long selectedIndex, int temperature, int durationInHours) {
   _clearContent();
   _display.setFont(nullptr);
   _display.setTextSize(1);
   _display.setTextColor(SSD1306_WHITE);
 
-  int x = 0;
-  int y = STATUS_BAR_HEIGHT + 4;
-  _display.setCursor(x, y);
-  _display.print("> PLA");
+  const int leftColumnCount = (count + 1) / 2;
+  for (int index = 0; index < count; ++index) {
+    const int column = index < leftColumnCount ? 0 : 1;
+    const int row = index < leftColumnCount ? index : index - leftColumnCount;
+    const int x = column * (SCREEN_WIDTH / 2);
+    const int y = STATUS_BAR_HEIGHT + 4 + row * (DEFAULT_CHAR_HEIGHT + 4);
 
-  y = y + DEFAULT_CHAR_HEIGHT + 4;
-  _display.setCursor(x, y);
-  _display.print("> PLA+");
+    // Draw a rectangle around the selected item.
+    if(index == selectedIndex) {
+      int16_t selectionRectWidth = column == 0 ? SCREEN_WIDTH / 2 - 4 : SCREEN_WIDTH / 2;
+      _display.drawRoundRect(x, y - 3, selectionRectWidth, DEFAULT_CHAR_HEIGHT + 5, 3, SSD1306_WHITE);
+    }
 
-  y = y + DEFAULT_CHAR_HEIGHT + 4;
-  _display.setCursor(x, y);
-  _display.print("> PLA HS");  
+    _display.cp437(true);
+    _display.setCursor(x + 4, y);
 
-  x = SCREEN_WIDTH / 2;
+    // 0x10 = ▶ character prefix for the selected item.
+    // Requires code page 437.
+    // Character talbe: https://cdn-learn.adafruit.com/assets/assets/000/103/682/original/graphic_lcds_gfx-cp437-bug.png?1627933765
+    if(index == selectedIndex) {
+      _display.write(0x10); 
+    } else {
+      _display.print(">");
+    }
+    _display.print(" ");
+    _display.print(names[index]);
+  }
 
-  y = STATUS_BAR_HEIGHT + 4;
-  _display.setCursor(x, y);
-  _display.print("> PETG");
+  // Show the details of the selected profile.
+  char details[12];
+  snprintf(details, sizeof(details), "%dC %dh", temperature, durationInHours);
 
-  y = y + DEFAULT_CHAR_HEIGHT + 4;
-  _display.setCursor(x, y);
-  _display.print("> ABS");
-
-  y = y + DEFAULT_CHAR_HEIGHT + 8;
   _display.setFont(&Org_01);
+  _display.setTextColor(SSD1306_WHITE);
   _display.setCursor(SCREEN_WIDTH - 36, SCREEN_HEIGHT - STATUS_BAR_HEIGHT - 5);
-  _display.print("60C 2h");
+  _display.print(details);
 
-  _display.display();  
+  // Similar to the normal top border of the menu, but here the menu is not active.
+  _display.drawFastHLine(0, SCREEN_HEIGHT - MENU_BAR_HEIGHT, SCREEN_WIDTH, SSD1306_WHITE);
+
+  _display.display();    
 }
+
+
 
 void DisplayManager::_printRightAlignedText(const unsigned int value, int16_t rightEdgeX, int16_t baselineY) {
   char text[8];

@@ -1,5 +1,6 @@
 #include "LogRouter.h"
 #include "AceProManager.h"
+#include "ProgramSelector.h"
 #include "SettingsPage.h"
 
 SettingsPage::SettingsPage(DisplayManager& display, KnobManager& knob, AceProManager& aceProManager, 
@@ -10,27 +11,53 @@ SettingsPage::SettingsPage(DisplayManager& display, KnobManager& knob, AceProMan
             &SettingsPage::_onBackButtonClicked),
       _aceProManager(aceProManager),
       _onStartButtonClickedCallback(onStartButtonClickedCallback),
-      _onBackButtonClickedCallback(onBackButtonClickedCallback) {}
+      _onBackButtonClickedCallback(onBackButtonClickedCallback),
+      _programSelector(display, knob, this, &SettingsPage::_onProgramSelected) {}
 
 void SettingsPage::activate() {
   _display.clear();
   _display.printStatus("Select program:");
-
-  _display.drawProfileMenu();
-
-  _menu.activate();
+  _activeControl = SelectableControl::PROGRAM_SELECTOR;
+  _programSelector.activate();
 }
 
 void SettingsPage::deactivate() {
+  _programSelector.deactivate();
   _menu.deactivate();
 }
 
 void SettingsPage::onKnobTurned(long value) {
-  _menu.onKnobTurned(value);
+  switch (_activeControl)
+  {
+    case SelectableControl::PROGRAM_SELECTOR:
+      _programSelector.onKnobTurned(value);
+      break;
+
+    case SelectableControl::MENU:
+      _menu.onKnobTurned(value);
+      break;
+    
+    default:
+      logRouter.println(F("SettingsPage::onKnobTurned: ERROR: Unknown active control!"));
+      break;
+  }
 }
 
 void SettingsPage::onKnobClicked() {
-  _menu.onKnobClicked();
+  switch (_activeControl)
+  {
+    case SelectableControl::PROGRAM_SELECTOR:
+      _programSelector.onKnobClicked();
+      break;
+
+    case SelectableControl::MENU:
+      _menu.onKnobClicked();
+      break;
+    
+    default:
+      logRouter.println(F("SettingsPage::onKnobClicked: ERROR: Unknown active control!"));
+      break;
+  }
 }
 
 void SettingsPage::loop() {
@@ -72,7 +99,21 @@ void SettingsPage::loop() {
       break;
   }
 
-  _menu.loop();
+  switch (_activeControl)
+  {
+    case SelectableControl::PROGRAM_SELECTOR:
+      _programSelector.loop();
+      break;
+
+    case SelectableControl::MENU:
+      _menu.loop();
+      break;
+    
+    default:
+      logRouter.println(F("SettingsPage::loop: ERROR: Unknown active control!"));
+      break;
+  }
+  
 }
 
 void SettingsPage::_onStartButtonClicked() {
@@ -97,4 +138,12 @@ void SettingsPage::_onBackButtonClicked() {
   if (_onBackButtonClickedCallback) {
     _onBackButtonClickedCallback();
   }
+}
+
+void SettingsPage::_onProgramSelected(long value) {
+  logRouter.print(F("SettingsPage::_onProgramSelected: Program selected! Value="));
+  logRouter.println(value);
+  _activeControl = SelectableControl::MENU;
+  _programSelector.deactivate();
+  _menu.activate();
 }
