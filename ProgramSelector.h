@@ -14,11 +14,12 @@ class ProgramSelector {
     };
     
     static constexpr Profile PROFILES[] = {
-      {"PLA", 45, 2},
-      {"PLA+", 50, 4},
-      {"PLA HS", 55, 6},
-      {"PETG", 60, 7},
-      {"ABS", 65, 8},
+      {"PLA", 45, 4},
+      {"PLA+", 45, 4},
+      {"PETG", 50, 4},
+      {"TPU", 55, 4},
+      {"ABS/ASA", 55, 8},
+      {"PA/PC", 55, 12}
     };
     static constexpr int NUMBER_OF_ITEMS = sizeof(PROFILES) / sizeof(PROFILES[0]);
 

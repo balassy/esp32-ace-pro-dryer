@@ -340,7 +340,9 @@ void DisplayManager::printBootMessage(){
 }
 
 void DisplayManager::drawProfileMenu(const char* const* names, int count, long selectedIndex, int temperature, int durationInHours) {
-  _clearContent();
+  // Clear the content + the menu bar area.
+  _display.fillRect(0, STATUS_BAR_HEIGHT, SCREEN_WIDTH, SCREEN_HEIGHT - STATUS_BAR_HEIGHT, SSD1306_BLACK);
+
   _display.setFont(nullptr);
   _display.setTextSize(1);
   _display.setTextColor(SSD1306_WHITE);
@@ -373,17 +375,18 @@ void DisplayManager::drawProfileMenu(const char* const* names, int count, long s
     _display.print(names[index]);
   }
 
+  // Similar to the normal top border of the menu, but here the menu is not active.
+  _display.drawFastHLine(0, SCREEN_HEIGHT - MENU_BAR_HEIGHT, SCREEN_WIDTH, SSD1306_WHITE);
+
   // Show the details of the selected profile.
   char details[12];
   snprintf(details, sizeof(details), "%dC %dh", temperature, durationInHours);
 
   _display.setFont(&Org_01);
   _display.setTextColor(SSD1306_WHITE);
-  _display.setCursor(SCREEN_WIDTH - 36, SCREEN_HEIGHT - STATUS_BAR_HEIGHT - 5);
+  _display.setCursor(SCREEN_WIDTH / 2 - 20, SCREEN_HEIGHT - MENU_BAR_HEIGHT + 9);
   _display.print(details);
 
-  // Similar to the normal top border of the menu, but here the menu is not active.
-  _display.drawFastHLine(0, SCREEN_HEIGHT - MENU_BAR_HEIGHT, SCREEN_WIDTH, SSD1306_WHITE);
 
   _display.display();    
 }
