@@ -207,22 +207,6 @@ bool AceProManager::_runStop() {
   return true;
 }
 
-
-
-bool AceProManager::isConnected() const {
-  return _client.isConnected();
-}
-
-bool AceProManager::startDrying() {
-  const AceProClient::Error result =
-      callWithReconnect(_client, _logger, [this]() { return _client.startDrying(_dryingTemperature, _dryingDurationInHours); });
-  return result == AceProClient::Error::OK;
-}
-
-bool AceProManager::stopDrying() {
-  return _runStop();
-}
-
 bool AceProManager::requestDryerInfo() {
   return _jobManager.request(AceProJobManager::Job::GET_DRYER_INFO);
 }
@@ -271,6 +255,10 @@ bool AceProManager::takeStop(bool& stopped) {
   }
   stopped = _stopResult;
   return true;
+}
+
+bool AceProManager::isConnected() const {
+  return _client.isConnected();
 }
 
 bool AceProManager::isCommandRunning() const {
