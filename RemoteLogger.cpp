@@ -5,6 +5,7 @@
 
 #include "config.h"
 #include "LogRouter.h"
+#include "RebootLog.h"
 
 bool RemoteLogger::setup() {
   logRouter.print(F("RemoteLogger::setup: Connecting to Wi-Fi SSID \""));
@@ -88,6 +89,7 @@ void RemoteLogger::update() {
 
     _clients[slot] = incoming;
     _writeHistory(_clients[slot]);
+    rebootLog.writeTo(_clients[slot]);
     const IPAddress remoteAddress = incoming.remoteIP();
     _unlock();
     logRouter.print(F("RemoteLogger::update: Client connected from "));

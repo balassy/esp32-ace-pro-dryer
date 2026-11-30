@@ -14,6 +14,7 @@
 #include "LogRouter.h"
 #include "MainPage.h"
 #include "Page.h"
+#include "RebootLog.h"
 #include "RemoteLogger.h"
 #include "SettingsPage.h"
 
@@ -44,6 +45,9 @@ Page* activePage = nullptr;
 // ------------------------------ Arduino handlers ------------------------------
 
 void setup() {
+  // Capture reboot reason.
+  rebootLog.setup();
+
   Serial.begin(SERIAL_BAUD_RATE);
   const unsigned long waitStart = millis();
   while (!Serial && millis() - waitStart < 5000) {
