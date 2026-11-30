@@ -24,7 +24,7 @@ class AceProManager {
   bool requestDryerStatus();
   bool takeDryerStatus(DryerStatus& dryerStatus);
 
-  bool requestStart();
+  bool requestStart(unsigned int temperature, unsigned int durationInHours);
   bool takeStart(bool& started);
 
   bool requestStop();
@@ -54,4 +54,7 @@ class AceProManager {
   DryerStatus _dryerStatus{};
   bool _stopResult = false;
   bool _startResult = false;
+
+  unsigned int _dryingTemperature = 0;
+  unsigned int _dryingDurationInHours = 0;
 };

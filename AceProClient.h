@@ -53,7 +53,7 @@ class AceProClient {
 
   Error getDryerInfo(DryerInfo& dryerInfo);
   Error getDryerStatus(DryerStatus& dryerStatus);
-  Error startDrying();
+  Error startDrying(unsigned int temperature, unsigned int durationInHours);
   Error stopDrying();
 
  private:

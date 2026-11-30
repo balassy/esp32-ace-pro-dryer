@@ -35,4 +35,7 @@ class SettingsPage : public Page {
 
   ProgramSelector _programSelector;
   void _onProgramSelected(int temperature, int durationInHours);
+
+  unsigned int _dryingTemperature = 0;
+  unsigned int _dryingDurationInHours = 0;
 };

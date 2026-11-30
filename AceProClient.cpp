@@ -813,9 +813,22 @@ AceProClient::Error AceProClient::getDryerStatus(DryerStatus& dryerStatus) {
   return Error::OK;
 }
 
-AceProClient::Error AceProClient::startDrying() {
+AceProClient::Error AceProClient::startDrying(unsigned int temperature, unsigned int durationInHours) {
+  char payload[96];
+  const int written = std::snprintf(
+      payload, 
+      sizeof(payload),
+      "{\"temp\":%u,\"duration\":%u,\"fan_speed\":50}",
+      temperature, 
+      durationInHours * 60);
+
+  if (written < 0 || static_cast<size_t>(written) >= sizeof(payload)) {
+    _logger.printf(F("AceProClient::startDrying: ERROR: Failed to build the payload!"), temperature, durationInHours);
+    return AceProClient::Error::FAILED;
+  }
+
   size_t responseLength = 0;
-  return sendAceProMethod(_logger, "drying", "{\"temp\":40,\"duration\":2,\"fan_speed\":50}",
+  return sendAceProMethod(_logger, "drying", payload,
                           "startDrying", "drying command.", responseLength);
 }
 

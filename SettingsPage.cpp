@@ -129,7 +129,7 @@ void SettingsPage::_onStartButtonClicked() {
     delay(10);
   }
 
-  if (!_aceProManager.requestStart()) {
+  if (!_aceProManager.requestStart(_dryingTemperature, _dryingDurationInHours)) {
     logRouter.println(F("SettingsPage::_onStartButtonClicked: ERROR: Requesting dryer start failed!"));
     _display.printStatus("Busy");
     return;
@@ -155,6 +155,9 @@ void SettingsPage::_onProgramSelected(int temperature, int durationInHours) {
   logRouter.print(F(" C, duration "));
   logRouter.print(durationInHours);
   logRouter.println(F(" h."));
+
+  _dryingTemperature = temperature;
+  _dryingDurationInHours = durationInHours;
   
   _activeControl = SelectableControl::MENU;
   _programSelector.deactivate();

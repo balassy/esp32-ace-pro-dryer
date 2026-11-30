@@ -181,7 +181,7 @@ AceProManager::DryerStatus AceProManager::_runDryerStatus() {
 
 bool AceProManager::_runStart() {
   const AceProClient::Error result =
-      callWithReconnect(_client, _logger, [this]() { return _client.startDrying(); });
+      callWithReconnect(_client, _logger, [this]() { return _client.startDrying(_dryingTemperature, _dryingDurationInHours); });
   if (result != AceProClient::Error::OK) {
     _logger.print(F("AceProManager::_runStart: ERROR: Request failed, phase "));
     _logger.print(_client.getCurrentPhase());
@@ -215,7 +215,7 @@ bool AceProManager::isConnected() const {
 
 bool AceProManager::startDrying() {
   const AceProClient::Error result =
-      callWithReconnect(_client, _logger, [this]() { return _client.startDrying(); });
+      callWithReconnect(_client, _logger, [this]() { return _client.startDrying(_dryingTemperature, _dryingDurationInHours); });
   return result == AceProClient::Error::OK;
 }
 
@@ -247,7 +247,9 @@ bool AceProManager::takeDryerStatus(DryerStatus& dryerStatus) {
   return true;
 }
 
-bool AceProManager::requestStart() {
+bool AceProManager::requestStart(unsigned int temperature, unsigned int durationInHours) {
+  _dryingTemperature = temperature;
+  _dryingDurationInHours = durationInHours;
   return _jobManager.request(AceProJobManager::Job::START_DRYING);
 }
 
