@@ -14,12 +14,17 @@ ProgramSelector::ProgramSelector(DisplayManager& display,
 
 void ProgramSelector::loop() {
   if (_isTurnPending.exchange(false)) {
-    long selectedItemIndex = _pendingTurnValue.load();
-    Profile selectedProfile = PROFILES[selectedItemIndex];
-    logRouter.print(F("ProgramSelector::loop: Turn detected: index="));
-    logRouter.println(selectedItemIndex);
-
-    _display.drawProfileMenu(_profileNames, NUMBER_OF_ITEMS, selectedItemIndex, selectedProfile.temperature, selectedProfile.durationInHours);
+    const long selectedItemIndex = _pendingTurnValue.load();
+    if (selectedItemIndex < 0 || selectedItemIndex >= NUMBER_OF_ITEMS) {
+      logRouter.print(F("ProgramSelector::loop: ERROR: Turned index is out of range: "));
+      logRouter.println(selectedItemIndex);
+    } else {
+      const Profile& selectedProfile = PROFILES[selectedItemIndex];
+      logRouter.print(F("ProgramSelector::loop: Turn detected: index="));
+      logRouter.println(selectedItemIndex);
+      _display.drawProfileMenu(_profileNames, NUMBER_OF_ITEMS, selectedItemIndex, selectedProfile.temperature,
+                               selectedProfile.durationInHours);
+    }
   }
 
   if (!_isClickPending.exchange(false)) {
@@ -27,11 +32,20 @@ void ProgramSelector::loop() {
   }
 
   if (_onSelectedCallback) {
-    long currentlySelectedValue = _pendingTurnValue.load();
-    logRouter.print(F("ProgramSelector::loop: Clicked: "));
-    logRouter.print(currentlySelectedValue);
-    logRouter.println();
-    _onSelectedCallback(currentlySelectedValue);
+    const long selectedItemIndex = _pendingTurnValue.load();
+    if (selectedItemIndex < 0 || selectedItemIndex >= NUMBER_OF_ITEMS) {
+      logRouter.print(F("ProgramSelector::loop: ERROR: Selected index is out of range: "));
+      logRouter.println(selectedItemIndex);
+      return;
+    }
+    const Profile& selectedProfile = PROFILES[selectedItemIndex];
+
+    logRouter.print(F("ProgramSelector::loop: Clicked index "));
+    logRouter.print(selectedItemIndex);
+    logRouter.print(F(", name "));
+    logRouter.println(selectedProfile.name);
+
+    _onSelectedCallback(selectedProfile.temperature, selectedProfile.durationInHours);
   }
 }
 

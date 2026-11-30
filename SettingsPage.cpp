@@ -120,6 +120,15 @@ void SettingsPage::_onStartButtonClicked() {
   logRouter.println(F("SettingsPage::_onStartButtonClicked: Start button clicked."));
 
   _display.printStatus("Starting...");
+
+  while (_aceProManager.isCommandRunning())
+  {
+    logRouter.println(F("SettingsPage::_onStartButtonClicked: WARNING: Waiting for the previous command to complete!"));
+    AceProManager::DryerStatus dryerStatus;
+    bool result = _aceProManager.takeDryerStatus(dryerStatus);
+    delay(10);
+  }
+
   if (!_aceProManager.requestStart()) {
     logRouter.println(F("SettingsPage::_onStartButtonClicked: ERROR: Requesting dryer start failed!"));
     _display.printStatus("Busy");
@@ -140,9 +149,13 @@ void SettingsPage::_onBackButtonClicked() {
   }
 }
 
-void SettingsPage::_onProgramSelected(long value) {
-  logRouter.print(F("SettingsPage::_onProgramSelected: Program selected! Value="));
-  logRouter.println(value);
+void SettingsPage::_onProgramSelected(int temperature, int durationInHours) {
+  logRouter.print(F("SettingsPage::_onProgramSelected: temperature "));
+  logRouter.print(temperature);
+  logRouter.print(F(" C, duration "));
+  logRouter.print(durationInHours);
+  logRouter.println(F(" h."));
+  
   _activeControl = SelectableControl::MENU;
   _programSelector.deactivate();
   _menu.activate();

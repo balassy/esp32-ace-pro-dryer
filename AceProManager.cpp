@@ -223,10 +223,6 @@ bool AceProManager::stopDrying() {
   return _runStop();
 }
 
-// AceProManager::DryerStatus AceProManager::getDryerStatus() {
-//   return _runDryerStatus();
-// }
-
 bool AceProManager::requestDryerInfo() {
   return _jobManager.request(AceProJobManager::Job::GET_DRYER_INFO);
 }

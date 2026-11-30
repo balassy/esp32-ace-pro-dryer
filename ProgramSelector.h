@@ -23,19 +23,19 @@ class ProgramSelector {
     };
     static constexpr int NUMBER_OF_ITEMS = sizeof(PROFILES) / sizeof(PROFILES[0]);
 
-    using OnSelectedCallback = std::function<void(long)>;
+    using OnSelectedCallback = std::function<void(int temperature, int durationInHours)>;
 
     ProgramSelector(DisplayManager& display, KnobManager& knob, OnSelectedCallback onSelectedCallback);
 
     // Calls a member function of the page that owns this selector.
     template <class Owner>
     ProgramSelector(DisplayManager& display, KnobManager& knob, Owner* owner,
-                    void (Owner::*onSelected)(long))
+                    void (Owner::*onSelected)(int temperature, int durationInHours))
         : _display(display),
           _knob(knob),
           _onSelectedCallback(owner == nullptr || onSelected == nullptr
                                   ? OnSelectedCallback{}
-                                  : [owner, onSelected](long value) { (owner->*onSelected)(value); }) {
+                                  : [owner, onSelected](int temperature, int durationInHours) { (owner->*onSelected)(temperature, durationInHours); }) {
       _loadProfileNames();
     }
 

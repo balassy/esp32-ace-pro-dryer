@@ -387,7 +387,6 @@ void DisplayManager::drawProfileMenu(const char* const* names, int count, long s
   _display.setCursor(SCREEN_WIDTH / 2 - 20, SCREEN_HEIGHT - MENU_BAR_HEIGHT + 9);
   _display.print(details);
 
-
   _display.display();    
 }
 

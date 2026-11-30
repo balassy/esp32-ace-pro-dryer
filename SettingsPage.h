@@ -34,5 +34,5 @@ class SettingsPage : public Page {
   Menu::ClickCallback _onBackButtonClickedCallback = nullptr;
 
   ProgramSelector _programSelector;
-  void _onProgramSelected(long value);
+  void _onProgramSelected(int temperature, int durationInHours);
 };

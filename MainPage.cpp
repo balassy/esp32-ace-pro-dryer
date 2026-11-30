@@ -10,7 +10,8 @@ MainPage::MainPage(DisplayManager& display,
                    Menu::ClickCallback onSettingsButtonClickedCallback, 
                    Menu::ClickCallback onAboutButtonClickedCallback)
     : Page(display),
-      _menu(display, knob, "Start", onSettingsButtonClickedCallback, "About", onAboutButtonClickedCallback),
+      _menu(display, knob, "Start", this, &MainPage::_onSettingsButtonClicked, "About",
+            &MainPage::_onAboutButtonClicked),
       _aceProManager(aceProManager),
       _ledManager(ledManager),
       _onSettingsButtonClickedCallback(onSettingsButtonClickedCallback),
@@ -21,6 +22,7 @@ void MainPage::activate() {
   _display.clear();
   _display.printStatus("Main");
   _display.printInfoMessage("Updating...");
+  // TODO: Get status immediately, so the user don't ahve to wait 10 seconds.
   _menu.activate();
   logRouter.println(F("MainPage::activate: Activating Main page DONE."));
 }
