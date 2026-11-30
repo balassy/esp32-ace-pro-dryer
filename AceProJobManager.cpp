@@ -1,5 +1,29 @@
 #include "AceProJobManager.h"
 
+namespace {
+
+void printJobName(Print& logger, AceProJobManager::Job job) {
+  switch (job) {
+    case AceProJobManager::Job::NONE:
+      logger.print(F("NONE"));
+      break;
+    case AceProJobManager::Job::GET_DRYER_INFO:
+      logger.print(F("GET_DRYER_INFO"));
+      break;
+    case AceProJobManager::Job::DRYER_STATUS:
+      logger.print(F("DRYER_STATUS"));
+      break;
+    case AceProJobManager::Job::START_DRYING:
+      logger.print(F("START_DRYING"));
+      break;
+    case AceProJobManager::Job::STOP_DRYING:
+      logger.print(F("STOP_DRYING"));
+      break;
+  }
+}
+
+}  // namespace
+
 AceProJobManager::AceProJobManager(Print& logger) : _logger(logger) {}
 
 bool AceProJobManager::setup(OnExecuteJobCallback executeJobCallback,
@@ -55,23 +79,8 @@ void AceProJobManager::_runTask() {
     const Job job = _currentJob.load(std::memory_order_acquire);
 
     _logger.print(F("AceProJobManager::_runTask: Start job "));
-    switch (job) {
-      case Job::NONE:
-        _logger.println(F("NONE."));
-        break;
-      case Job::GET_DRYER_INFO:
-        _logger.println(F("GET_DRYER_INFO."));
-        break;
-      case Job::DRYER_STATUS:
-        _logger.println(F("DRYER_STATUS."));
-        break;
-      case Job::START_DRYING:
-        _logger.println(F("START_DRYING."));
-        break;
-      case Job::STOP_DRYING:
-        _logger.println(F("STOP_DRYING."));
-        break;
-    }
+    printJobName(_logger, job);
+    _logger.println(F("."));
 
     if (_executeJobCallback != nullptr) {
       _executeJobCallback(job, _manager);
@@ -91,23 +100,8 @@ void AceProJobManager::_runTask() {
 
 bool AceProJobManager::request(Job job) {
   _logger.print(F("AceProJobManager::request: Requesting job "));
-  switch (job) {
-    case Job::NONE:
-      _logger.println(F("NONE."));
-      break;
-    case Job::GET_DRYER_INFO:
-      _logger.println(F("GET_DRYER_INFO."));
-      break;
-    case Job::DRYER_STATUS:
-      _logger.println(F("DRYER_STATUS."));
-      break;
-    case Job::START_DRYING:
-      _logger.println(F("START_DRYING."));
-      break;
-    case Job::STOP_DRYING:
-      _logger.println(F("STOP_DRYING."));
-      break;
-  }
+  printJobName(_logger, job);
+  _logger.println(F("."));
 
   if (_task == nullptr) {
     _logger.println(F("AceProJobManager::request: ERROR: Command task is not running!"));
@@ -116,7 +110,9 @@ bool AceProJobManager::request(Job job) {
 
   State expected = State::IDLE;
   if (!_state.compare_exchange_strong(expected, State::RUNNING, std::memory_order_acq_rel)) {
-    _logger.print(F("AceProJobManager::request: WARNING: Command already running, phase "));
+    _logger.print(F("AceProJobManager::request: WARNING: Command already running: "));
+    printJobName(_logger, _currentJob.load(std::memory_order_acquire));
+    _logger.print(F(", phase "));
     _logger.print(_getCurrentPhaseCallback != nullptr ? _getCurrentPhaseCallback(_manager) : "idle");
     _logger.print(F(", elapsed "));
     _logger.print(getJobRunningTimeElapsedMs());
