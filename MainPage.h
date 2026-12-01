@@ -27,6 +27,7 @@ class MainPage : public Page {
   LedManager& _ledManager;
 
   unsigned long _lastDryerStatusRequestMsec = 0;
+  bool requestDryerStatusImmediately = false;
 
   StopDryingState _stopDryingState = StopDryingState::IDLE;
   GetDryerStatusState _getDryerStatusState = GetDryerStatusState::IDLE;

@@ -22,7 +22,7 @@ void MainPage::activate() {
   _display.printStatus("Main");
   _display.printInfoMessage("Updating...");
   _updateMenuButtons(false, false);
-  // TODO: Get status immediately, so the user don't ahve to wait 10 seconds.
+  requestDryerStatusImmediately = true;
   _menu.activate();
   logRouter.println(F("MainPage::activate: Activating Main page DONE."));
 }
@@ -98,7 +98,8 @@ void MainPage::loop() {
       break;
   }
 
-  if (!_aceProManager.isCommandRunning() && millis() - _lastDryerStatusRequestMsec >= 10000) {
+  if (!_aceProManager.isCommandRunning() && (millis() - _lastDryerStatusRequestMsec >= 10000 || requestDryerStatusImmediately)) {
+    requestDryerStatusImmediately = false;
     if (_aceProManager.requestDryerStatus()) {
       _lastDryerStatusRequestMsec = millis();
       _getDryerStatusState = GetDryerStatusState::SENT;
