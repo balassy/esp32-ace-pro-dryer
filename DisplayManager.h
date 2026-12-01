@@ -27,7 +27,10 @@ class DisplayManager {
   void printMenuButtons(const char* primaryText, const char* secondaryText, bool primarySelected);
   void printInfoMessage(const char* text);
   void printDryerInfo(const char* model, const char* firmware, const char* bootFirmware);
+
+  // Main page:
   void printDryerStatus(const AceProManager::DryerStatus& status);
+  void drawConnectingMessage();
 
   // Settings page:
   void drawProfileMenu(const char* const* names, int count, long selectedIndex, int temperature, int durationInHours);

@@ -13,6 +13,10 @@
 #include "LogRouter.h"
 #include "AceProManager.h"
 
+#include "images/AceProIcon.h"
+#include "images/ActivityIcon.h"
+#include "images/DeviceIcon.h"
+
 DisplayManager::DisplayManager()
     : _display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, -1) {}
 
@@ -234,6 +238,29 @@ void DisplayManager::updateSpinner() {
   _display.write(spinnerFrames[_spinnerFrame]);
 
   _display.display();
+}
+
+
+void DisplayManager::drawConnectingMessage() {
+  clearContent();
+
+  // Icons, animation and layout from https://lopaka.app/canvas/65042/125106.
+  _display.drawBitmap(91, 21, image_AceProIcon_bits, 26, 16, 1);
+  _display.drawBitmap(19, 26, image_DeviceIcon_bits, 17, 7, 1);
+
+  // 32x32, High (28 frames, ~3.5kb).
+  ActivityIcon_frame = millis() / 42 % 28;
+  _display.fillRect(48, 12, 32, 32, SSD1306_BLACK);
+  _display.drawBitmap(48, 12, ActivityIcon_frames[ActivityIcon_frame], 32, 32, 1);
+
+  // Note that the text partially overlaps the animation frame,
+  // so this must be drawn after the animation frame to ensure it is visible.
+  _display.setFont(nullptr);
+  _display.setTextColor(1);
+  _display.setTextWrap(false);
+  _display.setCursor(33, 41);
+  _display.print("Connecting...");
+  _display.display();  
 }
 
 void DisplayManager::printDryerStatus(const AceProManager::DryerStatus& status) {

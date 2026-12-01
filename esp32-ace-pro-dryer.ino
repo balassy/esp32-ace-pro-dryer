@@ -73,7 +73,6 @@ void setup() {
   
   if(aceProManager.setup()) {
     activatePage(mainPage);
-    displayManager.printInfoMessage("Connecting...");
     
     ledManager.turnOnGreen();
 

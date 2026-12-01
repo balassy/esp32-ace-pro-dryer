@@ -20,9 +20,9 @@ void MainPage::activate() {
   logRouter.println(F("MainPage::activate: Activating Main page..."));
   _display.clear();
   _display.printStatus("Main");
-  _display.printInfoMessage("Updating...");
+  _showConnectingMessage = true;
   _updateMenuButtons(false, false);
-  requestDryerStatusImmediately = true;
+  _requestDryerStatusImmediately = true;
   _menu.activate();
   logRouter.println(F("MainPage::activate: Activating Main page DONE."));
 }
@@ -98,14 +98,18 @@ void MainPage::loop() {
       break;
   }
 
-  if (!_aceProManager.isCommandRunning() && (millis() - _lastDryerStatusRequestMsec >= 10000 || requestDryerStatusImmediately)) {
-    requestDryerStatusImmediately = false;
+  if (!_aceProManager.isCommandRunning() && (millis() - _lastDryerStatusRequestMsec >= 10000 || _requestDryerStatusImmediately)) {
+    _requestDryerStatusImmediately = false;
     if (_aceProManager.requestDryerStatus()) {
       _lastDryerStatusRequestMsec = millis();
       _getDryerStatusState = GetDryerStatusState::SENT;
     } else {
       _getDryerStatusState = GetDryerStatusState::FAILED;
     }
+  }
+
+  if (_showConnectingMessage) {
+    _display.drawConnectingMessage();
   }
 
   _menu.loop();
@@ -151,18 +155,21 @@ void MainPage::_showDryerStatus(const AceProManager::DryerStatus& dryerStatus) {
     logRouter.println(F("MainPage::_showDryerStatus: ERROR: Dryer status invalid or incomplete!"));
     _display.clearContent();
     _display.printStatus("Status unavailable");
-    _display.printInfoMessage("Connecting...");
+    _showConnectingMessage = true;
     _updateMenuButtons(false, false);
-  } else if (dryerStatus.isDrying) {
-    _display.printStatus("Drying");
-    _updateMenuButtons(true, true);
-    _ledManager.turnOnRed();
-    _display.printDryerStatus(dryerStatus);
   } else {
-    _display.printStatus("Not drying");
-    _updateMenuButtons(true, false);
-    _ledManager.turnOnGreen();
-    _display.printDryerStatus(dryerStatus);
+    _showConnectingMessage = false;
+    if (dryerStatus.isDrying) {
+      _display.printStatus("Drying");
+      _updateMenuButtons(true, true);
+      _ledManager.turnOnRed();
+      _display.printDryerStatus(dryerStatus);
+    } else {
+      _display.printStatus("Not drying");
+      _updateMenuButtons(true, false);
+      _ledManager.turnOnGreen();
+      _display.printDryerStatus(dryerStatus);
+    }
   }
 
   logRouter.println(F("MainPage::_showDryerStatus: Show dryer status DONE."));
