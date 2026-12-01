@@ -20,6 +20,7 @@ class DisplayManager {
   bool setup();
   void updateSpinner();
   void clear();
+  void clearContent();
   void printBootMessage();
   void drawCommunicationIndicator(bool isActive);
   void printStatus(const char* text);
@@ -33,7 +34,6 @@ class DisplayManager {
 
  private:
    void _drawSpinner();
-   void _clearContent();
    int _printWrappedText(const char* text, int y, int maxY);
    void _printCenteredMenuButton(const char* text, int x, int width, int y);
    void _printRightAlignedText(const unsigned int value, int16_t rightEdgeX, int16_t baselineY);

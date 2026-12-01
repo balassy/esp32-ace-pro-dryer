@@ -140,7 +140,7 @@ void DisplayManager::_printCenteredMenuButton(const char* text, int x, int width
   _display.print(text);
 }
 
-void DisplayManager::_clearContent() {
+void DisplayManager::clearContent() {
   _display.fillRect(0, STATUS_BAR_HEIGHT, SCREEN_WIDTH,
                     SCREEN_HEIGHT - STATUS_BAR_HEIGHT - MENU_BAR_HEIGHT, SSD1306_BLACK);
 }
@@ -169,7 +169,7 @@ int DisplayManager::_printWrappedText(const char* text, int y, int maxY) {
 }
 
 void DisplayManager::printInfoMessage(const char* text) {
-  _clearContent();
+  clearContent();
   _display.setFont(nullptr);
   _display.setTextSize(1);
   _display.setTextColor(SSD1306_WHITE);
@@ -185,7 +185,7 @@ void DisplayManager::printInfoMessage(const char* text) {
 }
 
 void DisplayManager::printDryerInfo(const char* model, const char* firmware, const char* bootFirmware) {
-  _clearContent();
+  clearContent();
   _display.setFont(nullptr);
   _display.setTextSize(1);
   _display.setTextColor(SSD1306_WHITE);
@@ -238,7 +238,7 @@ void DisplayManager::updateSpinner() {
 
 void DisplayManager::printDryerStatus(const AceProManager::DryerStatus& status) {
   // UI layout is designed with https://lopaka.app/canvas/65042/125106.
-  _clearContent();
+  clearContent();
 
   // Temperature frame
   _display.drawRoundRect(0, 14, 62, 36, 4, 1);

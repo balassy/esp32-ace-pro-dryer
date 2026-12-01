@@ -36,7 +36,7 @@ void AboutPage::loop() {
     case GetInfoState::NOT_REQUESTED: {
       logRouter.println(F("AboutPage::loop: Requesting dryer info..."));
 
-      _display.printInfoMessage("Connecting...");
+      _display.printInfoMessage("Just a moment...");
 
       AboutPage::GetInfoResult result = _getInfo();
       switch (result)

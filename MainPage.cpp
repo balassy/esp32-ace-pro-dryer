@@ -10,8 +10,7 @@ MainPage::MainPage(DisplayManager& display,
                    Menu::ClickCallback onSettingsButtonClickedCallback, 
                    Menu::ClickCallback onAboutButtonClickedCallback)
     : Page(display),
-      _menu(display, knob, "Start", this, &MainPage::_onSettingsButtonClicked, "About",
-            &MainPage::_onAboutButtonClicked),
+      _menu(display, knob, "About", this, &MainPage::_onAboutButtonClicked),
       _aceProManager(aceProManager),
       _ledManager(ledManager),
       _onSettingsButtonClickedCallback(onSettingsButtonClickedCallback),
@@ -22,6 +21,7 @@ void MainPage::activate() {
   _display.clear();
   _display.printStatus("Main");
   _display.printInfoMessage("Updating...");
+  _updateMenuButtons(false, false);
   // TODO: Get status immediately, so the user don't ahve to wait 10 seconds.
   _menu.activate();
   logRouter.println(F("MainPage::activate: Activating Main page DONE."));
@@ -79,11 +79,11 @@ void MainPage::loop() {
       if (_aceProManager.takeDryerStatus(dryerStatus)) {
         _getDryerStatusState = GetDryerStatusState::IDLE;
         if (dryerStatus.valid && dryerStatus.responseComplete) {
-          logRouter.println(F("MainPage::loop: Taking dryer status DONE."));
-          _showDryerStatus(dryerStatus);
+          logRouter.println(F("MainPage::loop: Taking dryer status DONE. Result is complete and valid."));
         } else {
           logRouter.println(F("MainPage::loop: Taking dryer status unconfirmed."));
         }
+        _showDryerStatus(dryerStatus);
       }
       break;
     }
@@ -148,15 +148,18 @@ void MainPage::_showDryerStatus(const AceProManager::DryerStatus& dryerStatus) {
 
   if (!dryerStatus.valid || !dryerStatus.responseComplete) {
     logRouter.println(F("MainPage::_showDryerStatus: ERROR: Dryer status invalid or incomplete!"));
+    _display.clearContent();
     _display.printStatus("Status unavailable");
+    _display.printInfoMessage("Connecting...");
+    _updateMenuButtons(false, false);
   } else if (dryerStatus.isDrying) {
     _display.printStatus("Drying");
-    _menu.setPrimaryButton("Stop", [this]() { _onStopButtonClicked(); });
+    _updateMenuButtons(true, true);
     _ledManager.turnOnRed();
     _display.printDryerStatus(dryerStatus);
   } else {
     _display.printStatus("Not drying");
-    _menu.setPrimaryButton("Start", [this]() { _onSettingsButtonClicked(); });
+    _updateMenuButtons(true, false);
     _ledManager.turnOnGreen();
     _display.printDryerStatus(dryerStatus);
   }
@@ -170,5 +173,18 @@ void MainPage::_ensureLastGetDryerStatusTaken() {
   bool result = _aceProManager.takeDryerStatus(dryerStatus);
   _getDryerStatusState = GetDryerStatusState::IDLE;
   logRouter.println(F("MainPage::_ensureLastGetDryerStatusTaken: Taking last dryer status DONE."));
+}
 
+void MainPage::_updateMenuButtons(bool isConnected, bool isDrying) {
+  if (isConnected) {
+    if (isDrying) {
+      _menu.setPrimaryButton("Stop", [this]() { _onStopButtonClicked(); });
+    } else {
+      _menu.setPrimaryButton("Start", [this]() { _onSettingsButtonClicked(); });
+    }    
+    _menu.setSecondaryButton("About", [this]() { _onAboutButtonClicked(); });
+  } else {
+    _menu.setPrimaryButton("About", [this]() { _onAboutButtonClicked(); });
+    _menu.setSecondaryButton(nullptr, nullptr);
+  }
 }

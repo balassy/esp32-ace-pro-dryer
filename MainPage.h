@@ -39,6 +39,7 @@ class MainPage : public Page {
 
   void _onStopButtonClicked();
 
-  void _showDryerStatus(const AceProManager::DryerStatus& dryerStatus);
   void _ensureLastGetDryerStatusTaken(); 
+  void _showDryerStatus(const AceProManager::DryerStatus& dryerStatus);
+  void _updateMenuButtons(bool isConnected, bool isDrying);
 };
