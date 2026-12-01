@@ -299,7 +299,7 @@ void DisplayManager::printDryerStatus(const AceProManager::DryerStatus& status) 
     _display.drawBitmap(70, 21, image_Time_icon_bits, 15, 16, 1);
     // Time remaining (right aligned to the label with gap before the label)
     _display.setFont(&FreeSans9pt7b);
-    _printRightAlignedText(remainingTimeMinutes, 118 - 6, 34);
+    _printRightAlignedText(remainingTimeMinutes, 118 - 5, 34);
     // Time label
     _display.setFont(&Org_01);
     _display.setCursor(118, 34);
