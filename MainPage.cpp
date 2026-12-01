@@ -131,6 +131,7 @@ void MainPage::_onStopButtonClicked() {
 
   _ensureLastGetDryerStatusTaken();
 
+  // TODO: Hide the Stop button immediately after it is clicked to prevent multiple clicks while the command is being processed.
   if (!_aceProManager.requestStop()) {
     _stopDryingState = StopDryingState::FAILED;
   } else {
@@ -153,7 +154,6 @@ void MainPage::_showDryerStatus(const AceProManager::DryerStatus& dryerStatus) {
 
   if (!dryerStatus.valid || !dryerStatus.responseComplete) {
     logRouter.println(F("MainPage::_showDryerStatus: ERROR: Dryer status invalid or incomplete!"));
-    _display.clearContent();
     _display.printStatus("Status unavailable");
     _showConnectingMessage = true;
     _updateMenuButtons(false, false);
@@ -184,6 +184,7 @@ void MainPage::_ensureLastGetDryerStatusTaken() {
 }
 
 void MainPage::_updateMenuButtons(bool isConnected, bool isDrying) {
+  // TODO: When the dryer is connected and the user selected the About button (secondar) when the status updates the selection is reset to the primary button.
   if (isConnected) {
     if (isDrying) {
       _menu.setPrimaryButton("Stop", [this]() { _onStopButtonClicked(); });
