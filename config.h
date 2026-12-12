@@ -12,7 +12,7 @@ inline constexpr char WIFI_HOSTNAME[] = "";
 inline constexpr long ENCODER_MIN_VALUE = 30;
 inline constexpr long ENCODER_MAX_VALUE = 80;
 
-inline constexpr uint8_t RGB_LED_BRIGHTNESS = 1; // RGB LED brightness level (0-255)
+inline constexpr uint8_t RGB_LED_BRIGHTNESS = 128; // RGB LED brightness level (0-255)
 
 // Hardware settings.
 inline constexpr unsigned long SERIAL_BAUD_RATE = 115200;
