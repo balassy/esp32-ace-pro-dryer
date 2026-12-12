@@ -246,7 +246,7 @@ void DisplayManager::drawConnectingMessage() {
 
   // Icons, animation and layout from https://lopaka.app/canvas/65042/125106.
   _display.drawBitmap(91, 21, image_AceProIcon_bits, 26, 16, 1);
-  _display.drawBitmap(19, 26, image_DeviceIcon_bits, 17, 7, 1);
+  _display.drawBitmap(24, 23, image_DeviceIcon_bits, 12, 12, 1);
 
   // 32x32, High (28 frames, ~3.5kb).
   ActivityIcon_frame = millis() / 42 % 28;
