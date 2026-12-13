@@ -51,6 +51,19 @@ THe About page shows the type, firmware and boot firmware (in parenthesis) versi
 
 The bottom line shows the mDNS name of this device and the last octet of its IP address (can be used for remote debugging).
 
+### LED status indicator
+
+The RGB led on the ESP32 board is used to indicate the following statuses:
+- Blue: the device is waking up, configuring.
+- Green: the ACE Pro is not drying (see the photo below).
+- Red: the ACE Pro is drying.
+
+The LED color is set based on the reponse from the ACE Pro.
+
+The brightness of the LED can be set in the `config.h`.
+
+![ESP32 ACE Pro Dryer LED status](./photos/led-status.jpg)
+
 ## Hardware 🪛
 
 ### Anycubic ACE Pro
