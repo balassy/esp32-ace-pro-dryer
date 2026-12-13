@@ -12,9 +12,10 @@ The Anycubic ACE Pro v1 uses a custom cable, but it communicates as an USB devic
 
 ## Features
 
-YouTube video:
+YouTube video: https://youtu.be/XvzWjo61Yjg
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/XvzWjo61Yjg" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+[![Watch the video](https://img.youtube.com/vi/XvzWjo61Yjg/hqdefault.jpg)](https://www.youtube.com/embed/XvzWjo61Yjg)
+
 
 ### Main page
 
