@@ -4,4 +4,4 @@ The ESP32-S3 must be built with `USBMode=default` (USB-OTG/TinyUSB) and `CDCOnBo
 
 Sources:
 - https://github.com/Jupsi/ACEPRO
-- https://github.com/printers-for-people/ACEResearch/blob/main/PROTOCOL.md
+- https://github.com/printers-for-people/ACEResearch/blob/main/PROTOCOL.md (copied locally on 2026-12-13 for future reference)
