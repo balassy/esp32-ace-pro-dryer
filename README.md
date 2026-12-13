@@ -4,13 +4,17 @@ Turn your Anycubic ACE Pro without modification into a standalone filament dryer
 
 ![Arduino](https://img.shields.io/badge/Arduino-00979D?logo=Arduino&logoColor=white) [![Build](https://github.com/balassy/esp32-ace-pro-dryer/actions/workflows/compile.yml/badge.svg)](https://github.com/balassy/esp32-ace-pro-dryer/actions/workflows/compile.yml)
 
-![ESP32 ACE Pro Dryer photo](./photos/hero.jpg)
+![ESP32 ACE Pro Dryer photo](./photos/hero-with-screen.png)
 
 ## How it works
 
 The Anycubic ACE Pro v1 uses a custom cable, but it communicates as an USB device with JSON packages. This device uses an ESP32 board as a USB host to get the ACE Pro's firmware data, current temperature and drying status, start and stop drying.
 
 ## Features
+
+YouTube video:
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/XvzWjo61Yjg" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ### Main page
 
@@ -88,7 +92,7 @@ You need the original data cable that came with your ACE Pro and an USB-C power 
 
 - [ESP32-S3-DevKitC-1 microcontroller](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/index.html) (dual USB)
 - SSD1306 0.96" OLED display module with 128×64 pixel resolution (GME12864-12)
-- KY-040 rotary encoder (with resistors)
+- KY-040 rotary encoder (with resistors and retaining nut)
 - [Molex Micro-Fit 3.0 right-angle header 4 pins in 2 rows (part number 43045-0400)](https://www.molex.com/en-us/products/part-detail/430450400)
 
 ### Wiring 🔌
