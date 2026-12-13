@@ -1,16 +1,55 @@
-# ESP32 ACE Pro Dryer - Work in progress!
+# ESP32 ACE Pro Dryer
 
-Turn your Anycubic ACE Pro into a standalone filament dryer with an ESP32.
+Turn your Anycubic ACE Pro without modification into a standalone filament dryer with an ESP32.
 
 ![Arduino](https://img.shields.io/badge/Arduino-00979D?logo=Arduino&logoColor=white) [![Build](https://github.com/balassy/esp32-ace-pro-dryer/actions/workflows/compile.yml/badge.svg)](https://github.com/balassy/esp32-ace-pro-dryer/actions/workflows/compile.yml)
+
+![ESP32 ACE Pro Dryer photo](./photos/hero.jpg)
 
 ## How it works
 
 The Anycubic ACE Pro v1 uses a custom cable, but it communicates as an USB device with JSON packages. This device uses an ESP32 board as a USB host to get the ACE Pro's firmware data, current temperature and drying status, start and stop drying.
 
-## Usage
+## Features
 
-TBD
+### Main page
+
+![ESP32 ACE Pro Dryer Main screen](./photos/main-page.jpg)
+
+Header:
+- In the upper left corner a keep alive indicator shows that the device is working, not frozen (the main `loop` updates it).
+- In the middle the current status is shown.
+- In the upper right corner an indicator shows when communication happens with the ACE Pro.
+
+Middle:
+- Left pane:
+  - Heating indicator icon when drying.
+  - Current temperature in Celsius reported by the ACE Pro.
+  - Target temperature in Celsius  when drying.
+  - Bar to show the progress to reach the target temperature.
+- Right pane:
+  - Remaining time from the heating program in minutes.
+  - Elapsed time in percentage from the heating program.
+
+Bottom:
+- A primary button to Start and Stop the heating.
+- A secondary button to show firmware and network info.
+
+The Main page is updated in every 10 seconds by querying the status of the ACE Pro.
+
+### Settings page
+
+![ESP32 ACE Pro Dryer Settings screen](./photos/settings-page.jpg)
+
+After you clicked the Start button on the Main screen you need to select the drying program. The program defines the temperature and the length of the drying cycle. The same programs are available that you can find in the Anycubic Slicer Next app.
+
+### About page
+
+![ESP32 ACE Pro Dryer About screen](./photos/about-page.jpg)
+
+THe About page shows the type, firmware and boot firmware (in parenthesis) version reported by the ACE Pro.
+
+The bottom line shows the mDNS name of this device and the last octet of its IP address (can be used for remote debugging).
 
 ## Hardware 🪛
 
@@ -27,6 +66,10 @@ Device model: Anycubic Color Engine Pro
 Firmware: V1.3.863
 Boot firmware: V1.0.1
 ```
+
+### Cables
+
+You need the original data cable that came with your ACE Pro and an USB-C power adapter.
 
 ### Components 🔩
 
@@ -74,11 +117,13 @@ You can find the device's assigned IP address in your router's DHCP client list 
 
 ## Acknowledgements
 
-Huge thanks to the following projects that provided information about the communication protocol and the cable wiring:
+Besides the shared library authors huge thanks to the following projects that provided information about the communication protocol and the cable wiring:
 - https://github.com/Jupsi/ACEPRO
 - https://github.com/printers-for-people/ACEResearch/blob/main/PROTOCOL.md
 - https://www.printables.com/model/1696414-snapmaker-u1-ace-pro-adapter-usb-c/remixes#preview.leRQp
 - https://www.printables.com/model/1163780-anycubic-ace-pro-usb-a-adapter
+
+The UI was created with the free version of [Lopaka](https://lopaka.app), the project is available here: https://lopaka.app/canvas/65042/125106
 
 ## About the author
 
