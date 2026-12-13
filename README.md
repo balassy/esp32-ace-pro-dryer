@@ -100,6 +100,15 @@ You need the original data cable that came with your ACE Pro and an USB-C power 
 
 Find detailed wiring and soldering instructions in the [Wiring folder](./Wiring/).
 
+### 3D-printable case
+
+Find the model of the 3D printable case with assembly instructions at https://www.printables.com/model/1955198/.
+
+![ESP32 ACE Pro Dryer 3D printable case](./3D/esp32-ace-pro-dryer-case%20components.png)
+
+The encoder knob is available separately: https://www.printables.com/model/1955086-ky-040-encoder-d-knob-full-length-cover
+
+
 ## Software 💻
 
 ### Getting Started 🚀
